@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://cryptofaucet-guide.hadadd0680.workers.dev/sitemap.xml
