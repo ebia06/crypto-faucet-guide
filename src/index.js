@@ -102,7 +102,8 @@ export default {
         const enPath = url.pathname === "/" ? "/en/" : url.pathname === "/faucet-guide.html" ? "/en/faucet-guide.html" : url.pathname === "/free-crypto.html" ? "/en/free-crypto.html" : url.pathname === "/about.html" ? "/en/about.html" : url.pathname === "/disclosure.html" ? "/en/disclosure.html" : url.pathname === "/privacy.html" ? "/en/privacy.html" : url.pathname === "/contact.html" ? "/en/contact.html" : url.pathname === "/methodology.html" ? "/en/methodology.html" : url.pathname.replace(/^\/sites\//, "/en/sites/");
         const headers = new Headers(response.headers);
         headers.delete("content-length");
-        const pageHtml = url.pathname.startsWith("/sites/") ? html.replace("</main>", '<p><a href="/methodology.html">روش گردآوری و بررسی اطلاعات این فهرست</a></p></main>') : html;\n        return new Response(pageHtml.replace("</head>", '<link rel="alternate" hreflang="fa" href="' + base + url.pathname + '"><link rel="alternate" hreflang="en" href="' + base + enPath + '"><link rel="alternate" hreflang="x-default" href="' + base + enPath + '"></head>'), {status: response.status, headers});
+        const pageHtml = url.pathname.startsWith("/sites/") ? html.replace("</main>", '<p><a href="/methodology.html">روش گردآوری و بررسی اطلاعات این فهرست</a></p></main>') : html;
+        return new Response(pageHtml.replace("</head>", '<link rel="alternate" hreflang="fa" href="' + base + url.pathname + '"><link rel="alternate" hreflang="en" href="' + base + enPath + '"><link rel="alternate" hreflang="x-default" href="' + base + enPath + '"></head>'), {status: response.status, headers});
       }
       return response;
     }
