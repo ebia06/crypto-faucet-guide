@@ -98,6 +98,9 @@ if '<meta name="robots" content="noindex,nofollow">' not in admin_html:
 
 worker = (ROOT / "src" / "index.js").read_text(encoding="utf-8")
 guide = (PUBLIC / "faucet-guide.html").read_text(encoding="utf-8")
+calculator_js = (PUBLIC / "calculator.js").read_text(encoding="utf-8")
+if 'src="calculator.js"' not in guide or 'src="/calculator.js"' not in worker:
+    fail("Both language guides must load the shared calculator script")
 free_page = (PUBLIC / "free-crypto.html").read_text(encoding="utf-8")
 if "<table>" not in free_page:
     fail("Free crypto methods comparison table is missing")
