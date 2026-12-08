@@ -191,6 +191,8 @@ if "How to verify an actual payout" not in worker:
     fail("English guide must explain on-chain payout verification")
 if "site.risk_note_en" not in worker or "site.risk_source_url" not in worker:
     fail("English service pages must support third-party risk warnings")
+if '"@type":"WebPage"' not in worker or '"@type":"BreadcrumbList"' not in worker:
+    fail("English routes must include WebPage and breadcrumb structured data")
 if 'const description = site.description_en + " Review the referral link, withdrawal terms, and risks before signup."' not in worker:
     fail("English service metadata must use service-specific descriptions")
 
