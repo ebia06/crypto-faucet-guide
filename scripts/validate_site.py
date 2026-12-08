@@ -27,6 +27,14 @@ if len(set(slugs)) != len(slugs) or len(set(ids)) != len(ids):
     fail("Duplicate service slug or ID found")
 
 home = (PUBLIC / "index.html").read_text(encoding="utf-8")
+home_jsonld = [json.loads(block) for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', home, re.S)]
+item_lists = [item for item in home_jsonld if item.get("@type") == "ItemList"]
+if len(item_lists) != 1 or item_lists[0].get("numberOfItems") != 20:
+    fail("Homepage must expose one ItemList structured data block with 20 entries")
+listed_urls = {entry.get("item", {}).get("url") for entry in item_lists[0].get("itemListElement", [])}
+expected_service_urls = {f"{BASE}/sites/{slug}/" for slug in slugs}
+if listed_urls != expected_service_urls:
+    fail("Homepage ItemList does not exactly match the 20 service detail pages")
 worker = (ROOT / "src" / "index.js").read_text(encoding="utf-8")
 if "<title>ارز دیجیتال رایگان" not in home:
     fail("Homepage title does not target the primary Persian search phrase")
@@ -64,8 +72,18 @@ for site in sites:
             json.loads(jsonld)
         except json.JSONDecodeError as exc:
             fail(f"Invalid JSON-LD on {slug}: {exc}")
-    if len(description) > 180:
+    breadcrumb_blocks = [json.loads(block) for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S) if '"@type":"BreadcrumbList"' in block]
+    if len(breadcrumb_blocks) != 1 or len(breadcrumb_blocks[0].get("itemListElement", [])) != 2:
+        fail(f"Invalid breadcrumb structure on {slug}")
+    if len(description) > 165:
         fail(f"Meta description is too long on {slug}: {len(description)} characters")
+    if "…" in description or "..." in description:
+        fail(f"Meta description is visibly truncated on {slug}")
+    og_description = re.search(r'<meta property="og:description" content="([^"]*)"', html)
+    if not og_description or og_description.group(1) != description:
+        fail(f"Open Graph description does not match the search description on {slug}")
+    if '"@type":"BreadcrumbList"' not in html:
+        fail(f"Breadcrumb structured data is missing on {slug}")
     if site["name"] not in title or site["symbol"] not in title:
         fail(f"Title must identify the service and asset on {slug}")
     if site["name"] not in description or site["symbol"] not in description:
