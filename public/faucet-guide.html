@@ -52,9 +52,7 @@
 <button class="visit" id="calc-run" type="button">محاسبه</button>
 <p id="calc-output" role="status" aria-live="polite">پس از واردکردن مقادیر، دکمه محاسبه را بزن.</p>
 </section>
-<script>
-(()=>{const ids=["calc-reward","calc-claims","calc-hours","calc-minimum","calc-fee"];const fields=ids.map(id=>document.getElementById(id));const out=document.getElementById("calc-output");const button=document.getElementById("calc-run");if(!button||fields.some(x=>!x))return;const fmt=n=>new Intl.NumberFormat("fa-IR",{style:"currency",currency:"USD",maximumFractionDigits:4}).format(n);button.addEventListener("click",()=>{if(fields.some(x=>x.value.trim()==="")){out.textContent="همه مقادیر را وارد کن؛ اگر کارمزدی وجود ندارد، صفر بنویس.";return;}const v=fields.map(x=>Number(x.value));if(v.some(x=>!Number.isFinite(x)||x<0)){out.textContent="فقط عدد صفر یا بزرگ‌تر وارد کن.";return;}const [reward,claims,hours,minimum,fee]=v;const gross=reward*claims*hours;const net=gross-fee;const threshold=gross>=minimum;out.textContent="پاداش ناخالص هفتگی: "+fmt(gross)+"؛ پس از کسر یک‌بار کارمزد برداشت: "+fmt(net)+". "+(threshold?"مجموع تخمینی به حداقل برداشت واردشده می‌رسد.":"مجموع تخمینی هنوز به حداقل برداشت واردشده نمی‌رسد.")+" این برآورد فرض می‌کند همه دریافت‌ها انجام شوند و نرخ پاداش و کارمزد تغییر نکنند.";});})();
-</script>
+<script src="calculator.js" defer></script>
 <h2>آیا فاست راه درآمد ثابت است؟</h2>
 <p>خیر. پاداش‌ها معمولاً خرد و متغیرند و ممکن است ارزش آن‌ها از زمان، اینترنت یا کارمزد پرداختی کمتر باشد. بعضی پیشنهادهای جانبی مانند بازی، نظرسنجی یا پیشنهادهای شخص ثالث نیز ممکن است اطلاعات بیشتری بخواهند یا ریسک جداگانه داشته باشند. هیچ مبلغ یا پرداختی را قطعی فرض نکنید.</p>
 <h2>پرسش‌های متداول</h2>
