@@ -6,7 +6,7 @@ import re
 import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
-from urllib.parse import parse_qs, urlparse
+from urllib.parse import parse_qs, urljoin, urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = ROOT / "public"
@@ -193,6 +193,30 @@ if "site.risk_note_en" not in worker or "site.risk_source_url" not in worker:
     fail("English service pages must support third-party risk warnings")
 if 'const description = site.description_en + " Review the referral link, withdrawal terms, and risks before signup."' not in worker:
     fail("English service metadata must use service-specific descriptions")
+
+# Check every local hyperlink in static HTML against a real file or a Worker route.
+dynamic_paths = {"/en/", "/en", "/sitemap.xml", "/robots.txt"}
+dynamic_paths.update({f"/en/sites/{slug}/" for slug in slugs})
+for html_file in PUBLIC.rglob("*.html"):
+    source = html_file.read_text(encoding="utf-8")
+    relative = "/" + html_file.relative_to(PUBLIC).as_posix()
+    if relative.endswith("/index.html"):
+        relative = relative[:-len("index.html")]
+    current_url = BASE + relative
+    for href in re.findall(r'''href=["']([^"']+)["']''', source):
+        if href.startswith(("#", "mailto:", "tel:", "javascript:")):
+            continue
+        target_url = urlparse(urljoin(current_url, href))
+        if target_url.netloc and target_url.netloc != urlparse(BASE).netloc:
+            continue
+        target_path = target_url.path or "/"
+        if target_path in dynamic_paths or target_path.startswith("/en/"):
+            continue
+        target_file = PUBLIC / target_path.lstrip("/")
+        if target_path.endswith("/") or target_file.is_dir():
+            target_file = target_file / "index.html"
+        if not target_file.is_file():
+            fail(f"Broken internal link in {html_file.relative_to(PUBLIC)}: {href}")
 if "<table>" not in worker:
     fail("English free crypto comparison table is missing")
 print(f"PASS: {len(sites)} service listings, {len(urls)} unique sitemap URLs, referral links, internal links, metadata, robots, and hreflang checks.")
