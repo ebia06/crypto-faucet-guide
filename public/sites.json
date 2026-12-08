@@ -231,7 +231,14 @@
     "withdrawal_experience_fa": "",
     "withdrawal_experience_en": "",
     "proof_image": "",
-    "slug": "freebnb"
+    "slug": "freebnb",
+    "official_note_fa": "صفحه ثبت‌نام رسمی FreeBNB این سرویس را به‌عنوان فاست BNB همراه با بازی، نظرسنجی و مسابقات معرفی می‌کند؛ اما در صفحات عمومی بررسی‌شده حداقل برداشت و کارمزد به‌روشنی مشخص نشد. پیش از صرف زمان، این موارد و شبکه دقیق برداشت را در حساب رسمی بررسی کن.",
+    "official_note_en": "FreeBNB's official signup page describes a BNB faucet alongside games, surveys, and contests. The public pages reviewed did not clearly establish a minimum withdrawal or fee. Check these terms and the exact withdrawal network in the official account before spending time.",
+    "official_source_url": "https://freebnb.in/signup",
+    "official_checked_at": "2026-12-08",
+    "risk_note_fa": "هشدار احتیاط: ارزیابی ثالث ScamAdviser برای freebnb.in امتیاز اعتماد بسیار پایین و گزارشی درباره احتمال کلاهبرداری را ذکر کرده است. امتیازهای خودکار به‌تنهایی اثبات کلاهبرداری نیستند، اما این هشدار را جدی بگیر؛ هیچ مبلغی واریز نکن و اطلاعات محرمانه کیف پول را ارائه نده.",
+    "risk_note_en": "Caution: a third-party ScamAdviser assessment reports a very low trust score and a possible scam report for freebnb.in. Automated scores do not prove fraud, but this warning deserves attention. Do not deposit funds or share wallet secrets.",
+    "risk_source_url": "https://www.scamadviser.com/check-website/freebnb.in"
   },
   {
     "id": 15,
