@@ -27,7 +27,11 @@
     "withdrawal_experience_fa": "",
     "withdrawal_experience_en": "",
     "proof_image": "",
-    "slug": "polpick"
+    "slug": "polpick",
+    "official_note_fa": "پرسش‌های متداول رسمی PolPick دریافت POL از فاست ساعتی با حل کپچا را شرح می‌دهد. همان راهنما می‌گوید سطح حساب به مجموع شرط‌بندی در بازی‌ها وابسته است و در صورت غیرفعال‌بودن تأیید دومرحله‌ای، برداشت باید از طریق ایمیل تأیید شود. بازی‌کردن می‌تواند موجودی را کاهش دهد؛ حداقل برداشت و کارمزد را در صفحه جاری کنترل کن.",
+    "official_note_en": "PolPick's official FAQ describes hourly POL faucet claims using a captcha. It also says account levels depend on total wagering in games and that withdrawals require email confirmation when two-factor authentication is not enabled. Games can reduce a balance; check the live withdrawal page for current minimums and fees.",
+    "official_source_url": "https://polpick.io/faq.php",
+    "official_checked_at": "2026-12-08"
   },
   {
     "id": 3,
@@ -40,7 +44,11 @@
     "withdrawal_experience_fa": "",
     "withdrawal_experience_en": "",
     "proof_image": "",
-    "slug": "bnbpick"
+    "slug": "bnbpick",
+    "official_note_fa": "صفحه رسمی BNBPick فاست BNB، بازی‌ها و نظرسنجی‌ها را معرفی می‌کند. راهنمای برداشت می‌گوید اگر تأیید دومرحله‌ای فعال نباشد، درخواست برداشت باید از طریق ایمیل تأیید شود. بخش بازی‌ها با شرط‌بندی مرتبط است؛ برای دریافت فاست نیازی به ریسک‌کردن موجودی در بازی‌ها نیست. شبکه، حداقل برداشت و کارمزد را پیش از انتقال بررسی کن.",
+    "official_note_en": "BNBPick's official pages describe a BNB faucet, games, and surveys. Its withdrawal instructions say that an email confirmation is required when two-factor authentication is not enabled. The games involve wagering; using them is not required to understand the faucet claim process. Verify the withdrawal network, minimum, and fee before transferring.",
+    "official_source_url": "https://bnbpick.io/",
+    "official_checked_at": "2026-12-08"
   },
   {
     "id": 4,
@@ -70,7 +78,11 @@
     "withdrawal_experience_fa": "",
     "withdrawal_experience_en": "",
     "proof_image": "",
-    "slug": "suipick"
+    "slug": "suipick",
+    "official_note_fa": "صفحه رسمی SuiPick راهنمای امنیت حساب را منتشر کرده و استفاده از رمز عبور یکتا و فعال‌کردن تأیید دومرحله‌ای را توصیه می‌کند؛ ایمیل‌های موقت نیز پذیرفته نمی‌شوند. این اطلاعات درباره سیاست حساب است، نه مدرک پرداخت. مقدار پاداش، حداقل برداشت، شبکه و کارمزد را در صفحه رسمی و هنگام برداشت دوباره بررسی کن.",
+    "official_note_en": "SuiPick's official page provides account-security guidance, recommends a unique password and two-factor authentication, and states that temporary email addresses are not accepted. This is account-policy information, not proof of payment. Recheck reward amounts, minimum withdrawal, network, and fees on the live service.",
+    "official_source_url": "https://suipick.io/",
+    "official_checked_at": "2026-12-08"
   },
   {
     "id": 6,
@@ -156,7 +168,11 @@
     "withdrawal_experience_fa": "",
     "withdrawal_experience_en": "",
     "proof_image": "",
-    "slug": "bchpick"
+    "slug": "bchpick",
+    "official_note_fa": "صفحه رسمی BCHPick فاست ساعتی BCH با حل کپچا و بازی‌های اختیاری را توضیح می‌دهد. در راهنمای برداشت آمده است که اگر تأیید دومرحله‌ای فعال نباشد، برداشت باید از طریق ایمیل تأیید شود. صفحه رسمی قابلیت واریز به حساب را نیز دارد؛ برای دریافت پاداش فاست، درخواست واریز یا پرداخت برای آزادسازی موجودی را با احتیاط بررسی کن.",
+    "official_note_en": "BCHPick's official page describes hourly BCH faucet claims by captcha and optional games. Its withdrawal instructions say an email confirmation is required when two-factor authentication is not enabled. The site also exposes a deposit feature; do not confuse deposits with faucet rewards or pay an unknown party to unlock a balance.",
+    "official_source_url": "https://bchpick.io/index.php",
+    "official_checked_at": "2026-12-08"
   },
   {
     "id": 12,
@@ -280,7 +296,11 @@
     "withdrawal_experience_fa": "",
     "withdrawal_experience_en": "",
     "proof_image": "",
-    "slug": "freeeth"
+    "slug": "freeeth",
+    "official_note_fa": "صفحه رسمی FreeETH فاست ساعتی ETH با حل کپچا، نظرسنجی و بازی‌های اختیاری را معرفی می‌کند و برای سطح پایه نمونه پاداش ۰٫۰۰۰۰۰۰۵ ETH را نمایش می‌دهد؛ این عدد نمونه اعلامی سرویس است، نه نرخ تضمین‌شده. سطح فاست به فعالیت بازی و شرط‌بندی وابسته است و بازی می‌تواند موجودی را کاهش دهد. محدودیت VPN و پراکسی را هم پیش از ثبت‌نام بخوان.",
+    "official_note_en": "FreeETH's official FAQ describes hourly ETH faucet claims by captcha, surveys, and optional games. It shows 0.0000005 ETH as an example Stone-level claim; this is a service-published example, not a guaranteed rate. Faucet levels are tied to game wagering, which can reduce a balance. Review VPN and proxy restrictions before signup.",
+    "official_source_url": "https://freeeth.in/faq",
+    "official_checked_at": "2026-12-08"
   },
   {
     "id": 20,
@@ -293,6 +313,10 @@
     "withdrawal_experience_fa": "",
     "withdrawal_experience_en": "",
     "proof_image": "",
-    "slug": "dogedrop"
+    "slug": "dogedrop",
+    "official_note_fa": "صفحه رسمی DogeDrop فاست ساعتی DOGE با حل کپچا را معرفی می‌کند و حداقل برداشت ۱۰ DOGE و شبکه‌های Dogecoin و Binance Smart Chain (BEP-20) را نمایش می‌دهد. صفحه پرداخت رسمی نیز فهرست تراکنش‌ها و شناسه‌های TXID را منتشر می‌کند؛ این فهرست ادعای خود سرویس است و باید هر شناسه کامل را در اکسپلورر همان شبکه جداگانه بررسی کرد. بازی‌ها و نظرسنجی‌ها اختیاری‌اند و بازی می‌تواند موجودی را کاهش دهد.",
+    "official_note_en": "DogeDrop's official page describes hourly DOGE faucet claims by captcha and lists a 10 DOGE minimum withdrawal with Dogecoin and Binance Smart Chain (BEP-20) networks. Its own payout page publishes transaction entries and TXIDs; these are service-published records, so verify each full transaction ID on the matching network explorer. Games and surveys are optional, and games can reduce a balance.",
+    "official_source_url": "https://dogedrop.co/payouts",
+    "official_checked_at": "2026-12-08"
   }
 ]
