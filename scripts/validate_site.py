@@ -56,6 +56,11 @@ for site in sites:
             fail(f"Official note for {slug} is missing a review date")
         if site.get("official_note_fa") and site["official_note_fa"] not in html:
             fail(f"Official note for {slug} is missing from its Persian detail page")
+    if site.get("risk_note_fa") or site.get("risk_note_en"):
+        if not str(site.get("risk_source_url", "")).startswith("https://"):
+            fail(f"Risk note for {slug} is missing an HTTPS source URL")
+        if site.get("risk_note_fa") and site["risk_note_fa"] not in html:
+            fail(f"Risk note for {slug} is missing from its Persian detail page")
 
 sitemap_path = PUBLIC / "sitemap.xml"
 try:
@@ -116,7 +121,7 @@ if '"Disallow: /admin.html"' in worker:
     fail("Worker robots must not block crawlers from seeing the admin noindex directive")
 admin_js = (PUBLIC / "admin.js").read_text(encoding="utf-8")
 admin_html = (PUBLIC / "admin.html").read_text(encoding="utf-8")
-for field in ["official_note_fa", "official_note_en", "official_source_url", "official_checked_at"]:
+for field in ["official_note_fa", "official_note_en", "official_source_url", "official_checked_at", "risk_note_fa", "risk_note_en", "risk_source_url"]:
     if f'id="{field}"' not in admin_html or f'"{field}"' not in admin_js:
         fail(f"Admin editor is missing the {field} field")
 if '"en/methodology.html"' not in admin_js or '"/en/sites/"' not in admin_js:
@@ -126,6 +131,8 @@ if 'id="calc-run"' not in worker or 'id="calc-output"' not in worker:
     fail("English faucet value calculator is missing")
 if "How to verify an actual payout" not in worker:
     fail("English guide must explain on-chain payout verification")
+if "site.risk_note_en" not in worker or "site.risk_source_url" not in worker:
+    fail("English service pages must support third-party risk warnings")
 if "<table>" not in worker:
     fail("English free crypto comparison table is missing")
 print(f"PASS: {len(sites)} service listings, {len(urls)} unique sitemap URLs, referral links, internal links, metadata, robots, and hreflang checks.")
