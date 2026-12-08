@@ -59,6 +59,11 @@ for site in sites:
     h1 = re.sub(r"<[^>]+>", "", h1_match.group(1)).strip() if h1_match else ""
     if not title or not description or not h1:
         fail(f"Missing title, description, or H1 text on {slug}")
+    for jsonld in re.findall(r'<script type="application/ld\\+json">(.*?)</script>', html, re.S):
+        try:
+            json.loads(jsonld)
+        except json.JSONDecodeError as exc:
+            fail(f"Invalid JSON-LD on {slug}: {exc}")
     if len(description) > 180:
         fail(f"Meta description is too long on {slug}: {len(description)} characters")
     if site["name"] not in title or site["symbol"] not in title:
