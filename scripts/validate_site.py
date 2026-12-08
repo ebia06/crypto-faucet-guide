@@ -85,6 +85,9 @@ if '<meta name="robots" content="noindex,nofollow">' not in admin_html:
     fail("Admin page must remain noindex,nofollow")
 
 worker = (ROOT / "src" / "index.js").read_text(encoding="utf-8")
+guide = (PUBLIC / "faucet-guide.html").read_text(encoding="utf-8")
+if 'id="calc-run"' not in guide or 'id="calc-output"' not in guide:
+    fail("Persian faucet value calculator is missing")
 for required in ['"/methodology.html"', '"/en/methodology.html"', 'hreflang="fa"', 'hreflang="en"']:
     if required not in worker:
         fail(f"Worker is missing required SEO route/alternate: {required}")
@@ -95,4 +98,6 @@ admin_js = (PUBLIC / "admin.js").read_text(encoding="utf-8")
 if '"en/methodology.html"' not in admin_js or '"/en/sites/"' not in admin_js:
     fail("Admin sitemap generator must retain all English pages")
 
+if 'id="calc-run"' not in worker or 'id="calc-output"' not in worker:
+    fail("English faucet value calculator is missing")
 print(f"PASS: {len(sites)} service listings, {len(urls)} unique sitemap URLs, referral links, internal links, metadata, robots, and hreflang checks.")
