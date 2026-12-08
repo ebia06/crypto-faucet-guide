@@ -94,6 +94,8 @@ for site in sites:
     service_descriptions.add(description)
     if f'href="sites/{slug}/"' not in home:
         fail(f"Homepage is missing internal link to {slug}")
+    if 'href="../../free-crypto.html"' not in html or 'href="../../faucet-guide.html"' not in html:
+        fail(f"Related educational guides are not linked from {slug}")
     if site.get("official_note_fa") or site.get("official_note_en"):
         if not str(site.get("official_source_url", "")).startswith("https://"):
             fail(f"Official note for {slug} is missing an HTTPS source URL")
@@ -191,6 +193,8 @@ if "How to verify an actual payout" not in worker:
     fail("English guide must explain on-chain payout verification")
 if "site.risk_note_en" not in worker or "site.risk_source_url" not in worker:
     fail("English service pages must support third-party risk warnings")
+if 'href="/en/free-crypto.html"' not in worker or 'href="/en/faucet-guide.html"' not in worker:
+    fail("English service pages must link to the related educational guides")
 if '"@type":"WebPage"' not in worker or '"@type":"BreadcrumbList"' not in worker:
     fail("English routes must include WebPage and breadcrumb structured data")
 if 'const description = site.description_en + " Review the referral link, withdrawal terms, and risks before signup."' not in worker:
