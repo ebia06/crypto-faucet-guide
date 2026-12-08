@@ -12,6 +12,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+      - name: Validate SEO and directory integrity
+        run: python3 scripts/validate_site.py
       - name: Deploy static assets to Cloudflare Workers
         uses: cloudflare/wrangler-action@v3
         with:
