@@ -13,7 +13,7 @@ export default {
 <link rel="canonical" href="${esc(canonical)}"><link rel="alternate" hreflang="en" href="${esc(canonical)}">${alternate}<link rel="alternate" hreflang="fa" href="${esc(base + (canonical.slice((base + "/en").length) || "/"))}">
 <meta property="og:type" content="website"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${esc(canonical)}">
 <link rel="stylesheet" href="${canonical.includes("/en/sites/") ? "../../../styles.css" : canonical.endsWith("/en/") ? "../styles.css" : "../styles.css"}">
-</head><body><header class="top"><div class="wrap nav"><a class="brand" href="/en/"><span class="brand-mark">₿</span><span><b>Crypto Faucet Guide</b><small>Independent crypto faucet directory</small></span></a><a class="btn btn-outline" href="/">فارسی</a></div></header>${body}<footer><div class="wrap foot"><span>© Crypto Faucet Guide</span><a href="/disclosure.html">Referral disclosure</a> · <a href="/en/faucet-guide.html">Faucet guide</a></div></footer></body></html>`;
+</head><body><header class="top"><div class="wrap nav"><a class="brand" href="/en/"><span class="brand-mark">₿</span><span><b>Crypto Faucet Guide</b><small>Independent crypto faucet directory</small></span></a><a class="btn btn-outline" href="/">فارسی</a></div></header>${body}<footer><div class="wrap foot"><span>© Crypto Faucet Guide</span><a href="/en/disclosure.html">Referral disclosure</a> · <a href="/en/faucet-guide.html">Faucet guide</a></div></footer></body></html>`;
     if (url.pathname === "/site.html" && url.searchParams.has("id")) {
       const sites = await loadSites();
       const site = sites.find(item => String(item.id) === url.searchParams.get("id"));
@@ -44,10 +44,41 @@ export default {
       const body = `<main class="wrap content-section"><a href="/en/">← Back to faucet directory</a><h1>Free cryptocurrency: methods, limits, and safety checks</h1><p>Free crypto usually refers to cryptocurrency rewards offered for participation, tasks, promotions, or use of a service. Faucets are one example, but a free offer is not necessarily free of costs, risks, or conditions.</p><h2>Faucets and reward programs</h2><p>A faucet may offer small rewards for solving captchas or completing tasks. Some services also list surveys, games, or third-party offers. Review each activity separately because it may involve additional data collection, conditions, or financial risk.</p><h2>How to identify suspicious offers</h2><ul><li>Never provide a wallet seed phrase or private key.</li><li>Be skeptical of guaranteed profits or unusually large rewards for trivial work.</li><li>Do not send funds to an unknown address to unlock a withdrawal.</li><li>Check the domain and official communication channels.</li><li>Review withdrawal rules and regional eligibility before signing up.</li></ul><h2>Can you start without an initial deposit?</h2><p>Some services do not charge a signup fee, but time, internet access, and possible withdrawal fees still matter. Compare the minimum withdrawal and network cost with the potential reward before participating.</p><p><a href="/en/">Browse the listed faucet services</a></p></main>`;
       return new Response(shell("Free Cryptocurrency | Methods, Limits and Safety","Understand free crypto offers, faucet rewards, hidden costs, withdrawal conditions, and safety risks.",base+"/en/free-crypto.html",body),{headers:{"Content-Type":"text/html; charset=utf-8"}});
     }
+    const legalPages = {
+      "/en/about.html": {
+        title: "About | Crypto Faucet Guide",
+        description: "Learn about the purpose, scope, and limitations of Crypto Faucet Guide.",
+        heading: "About Crypto Faucet Guide",
+        content: "<p>Crypto Faucet Guide is an independent directory that collects basic information and listed referral links for cryptocurrency faucet services. It is designed to help visitors compare listings and find relevant safety checks in one place.</p><h2>Independent directory</h2><p>This website is not a financial service, wallet provider, investment adviser, or the official representative of the listed services. Listing a service does not mean that it has been independently audited or endorsed.</p><h2>Withdrawal reports</h2><p>Any operator-reported withdrawal experience, if published, should be understood as a personal report and not as independently verified proof or a guarantee for other users.</p>"
+      },
+      "/en/disclosure.html": {
+        title: "Referral Disclosure and Risks | Crypto Faucet Guide",
+        description: "Referral link disclosure, possible commissions, and risks of cryptocurrency faucet services.",
+        heading: "Referral disclosure and important risks",
+        content: "<p>Some links in this directory may be referral links. If a visitor signs up or uses a service through such a link, the website operator may receive a benefit under that service's referral program. This does not increase the visitor's listed reward unless the destination service states otherwise.</p><h2>Independent listings</h2><p>Crypto Faucet Guide is not officially affiliated with the services listed. Names, logos, reward terms, and service availability belong to their respective owners and may change.</p><h2>Risks and changing terms</h2><p>Rewards, withdrawal thresholds, fees, supported networks, and country eligibility are controlled by each destination service. They may change, and accounts may be restricted. Never pay an unknown party to unlock a withdrawal or disclose your wallet seed phrase or private key.</p><p>Nothing on this website is financial, investment, or tax advice. No income, profit, or successful payment is guaranteed.</p>"
+      },
+      "/en/privacy.html": {
+        title: "Privacy Notice | Crypto Faucet Guide",
+        description: "Privacy information for visitors to Crypto Faucet Guide.",
+        heading: "Privacy notice",
+        content: "<p>The current directory does not require visitors to create an account or pay a fee to browse listings and follow external links. The hosting platform and browser may process technical information needed to deliver and secure the website.</p><h2>External links</h2><p>When you visit a listed third-party website, that website's own privacy policy and terms apply. Review them before submitting personal information.</p><h2>Contact</h2><p>For privacy or correction requests, contact the site operator at <a href=\"mailto:Haddad0680@gmail.com\">Haddad0680@gmail.com</a>.</p>"
+      },
+      "/en/contact.html": {
+        title: "Contact | Crypto Faucet Guide",
+        description: "Contact the Crypto Faucet Guide operator to report errors or request listing corrections.",
+        heading: "Contact and correction requests",
+        content: "<p>To report an outdated link, incorrect service detail, or an issue with a listing, email the site operator:</p><p><a href=\"mailto:Haddad0680@gmail.com\">Haddad0680@gmail.com</a></p><p>Please include the service name and the URL of the relevant page. Do not send passwords, wallet recovery phrases, private keys, or other account secrets.</p>"
+      }
+    };
+    if (legalPages[url.pathname]) {
+      const page = legalPages[url.pathname];
+      const body = `<main class="wrap content-section"><a href="/en/">← Back to directory</a><h1>${page.heading}</h1>${page.content}</main>`;
+      return new Response(shell(page.title,page.description,base+url.pathname,body),{headers:{"Content-Type":"text/html; charset=utf-8","Cache-Control":"public, max-age=300"}});
+    }
     if (url.pathname === "/sitemap.xml") {
       const sites = await loadSites();
       const fixed = ["/","/faucet-guide.html","/free-crypto.html","/about.html","/disclosure.html","/privacy.html","/contact.html"];
-      const english = ["/en/","/en/faucet-guide.html","/en/free-crypto.html",...sites.map(site=>"/en/sites/"+site.slug+"/")];
+      const english = ["/en/","/en/faucet-guide.html","/en/free-crypto.html","/en/about.html","/en/disclosure.html","/en/privacy.html","/en/contact.html",...sites.map(site=>"/en/sites/"+site.slug+"/")];
       const persian = sites.map(site=>"/sites/"+site.slug+"/");
       const urls = [...fixed,...persian,...english].map(path=>`  <url><loc>${base}${path}</loc></url>`).join("\n");
       return new Response(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,{headers:{"Content-Type":"application/xml; charset=utf-8","Cache-Control":"public, max-age=300"}});
