@@ -90,7 +90,7 @@ export default {
       return new Response(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,{headers:{"Content-Type":"application/xml; charset=utf-8","Cache-Control":"public, max-age=300"}});
     }
     if (url.pathname === "/robots.txt") {
-      return new Response(["User-agent: *","Allow: /","Disallow: /admin.html","Disallow: /admin.js","Sitemap: "+base+"/sitemap.xml",""].join("\n"), {
+      return new Response(["User-agent: *","Allow: /","Disallow: /admin.js","Sitemap: "+base+"/sitemap.xml",""].join("\n"), {
         headers: {"Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=300"}
       });
     }
