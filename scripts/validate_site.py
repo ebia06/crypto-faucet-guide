@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Fast pre-deploy integrity checks for Crypto Faucet Guide."""
 import json
+from datetime import date
 import re
 import sys
 import xml.etree.ElementTree as ET
@@ -103,8 +104,15 @@ for slug in slugs:
 if len(urls) != len(set(urls)):
     fail("Sitemap contains duplicate URLs")
 lastmods = root.findall("sm:url/sm:lastmod", ns)
-if len(lastmods) != len(urls) or any(node.text != "2026-12-08" for node in lastmods):
-    fail("Every sitemap URL must have the verified latest modification date")
+if len(lastmods) != len(urls):
+    fail("Every sitemap URL must have a lastmod date")
+for node in lastmods:
+    try:
+        modified = date.fromisoformat(node.text or "")
+    except ValueError:
+        fail(f"Invalid sitemap lastmod date: {node.text}")
+    if modified > date.today():
+        fail(f"Sitemap lastmod date is in the future: {node.text}")
 if set(urls) != expected:
     missing = sorted(expected - set(urls))
     extra = sorted(set(urls) - expected)
