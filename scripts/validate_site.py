@@ -102,10 +102,15 @@ for slug in slugs:
     expected.add(f"{BASE}/en/sites/{slug}/")
 if len(urls) != len(set(urls)):
     fail("Sitemap contains duplicate URLs")
+lastmods = root.findall("sm:url/sm:lastmod", ns)
+if len(lastmods) != len(urls) or any(node.text != "2026-12-08" for node in lastmods):
+    fail("Every sitemap URL must have the verified latest modification date")
 if set(urls) != expected:
     missing = sorted(expected - set(urls))
     extra = sorted(set(urls) - expected)
     fail(f"Sitemap mismatch; missing={missing}; extra={extra}")
+if 'lastmod>2026-12-08</lastmod>' not in worker:
+    fail("Dynamic sitemap must include modification dates")
 
 robots = (PUBLIC / "robots.txt").read_text(encoding="utf-8")
 if f"Sitemap: {BASE}/sitemap.xml" not in robots:
