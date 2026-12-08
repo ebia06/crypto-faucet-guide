@@ -10,7 +10,7 @@ export default {
     const shell = (title, description, canonical, body, lang = "en", dir = "ltr", alternate = "") => `<!doctype html>
 <html lang="${lang}" dir="${dir}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(description)}"><meta name="robots" content="index,follow,max-image-preview:large">
-<link rel="canonical" href="${esc(canonical)}"><link rel="alternate" hreflang="en" href="${esc(canonical)}">${alternate}
+<link rel="canonical" href="${esc(canonical)}"><link rel="alternate" hreflang="en" href="${esc(canonical)}">${alternate}<link rel="alternate" hreflang="fa" href="${esc(base + (canonical.slice((base + "/en").length) || "/"))}">
 <meta property="og:type" content="website"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${esc(canonical)}">
 <link rel="stylesheet" href="${canonical.includes("/en/sites/") ? "../../../styles.css" : canonical.endsWith("/en/") ? "../styles.css" : "../styles.css"}">
 </head><body><header class="top"><div class="wrap nav"><a class="brand" href="/en/"><span class="brand-mark">₿</span><span><b>Crypto Faucet Guide</b><small>Independent crypto faucet directory</small></span></a><a class="btn btn-outline" href="/">فارسی</a></div></header>${body}<footer><div class="wrap foot"><span>© Crypto Faucet Guide</span><a href="/disclosure.html">Referral disclosure</a> · <a href="/en/faucet-guide.html">Faucet guide</a></div></footer></body></html>`;
@@ -53,7 +53,21 @@ export default {
       return new Response(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,{headers:{"Content-Type":"application/xml; charset=utf-8","Cache-Control":"public, max-age=300"}});
     }
     if (url.pathname === "/robots.txt") {
-      return new Response("User-agent: *\\nAllow: /\\nDisallow: /admin.html\\nDisallow: /admin.js\\nSitemap: "+base+"/sitemap.xml\\n".replace(/\\\\n/g,"\n"),{headers:{"Content-Type":"text/plain; charset=utf-8","Cache-Control":"public, max-age=300"}});
+      return new Response(["User-agent: *","Allow: /","Disallow: /admin.html","Disallow: /admin.js","Sitemap: "+base+"/sitemap.xml",""].join("\\n"), {
+        headers: {"Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=300"}
+      });
+    }
+    if (url.pathname === "/" || url.pathname === "/faucet-guide.html" || url.pathname === "/free-crypto.html" || /^\\/sites\\/[a-z0-9-]+\\/?$/i.test(url.pathname)) {
+      const response = await env.ASSETS.fetch(request);
+      const contentType = response.headers.get("content-type") || "";
+      if (response.ok && contentType.includes("text/html")) {
+        const html = await response.text();
+        const enPath = url.pathname === "/" ? "/en/" : url.pathname.replace(/^\\/sites\\//, "/en/sites/");
+        const headers = new Headers(response.headers);
+        headers.delete("content-length");
+        return new Response(html.replace("</head>", '<link rel="alternate" hreflang="en" href="' + base + enPath + '"><link rel="alternate" hreflang="x-default" href="' + base + enPath + '"></head>'), {status: response.status, headers});
+      }
+      return response;
     }
     return env.ASSETS.fetch(request);
   }
