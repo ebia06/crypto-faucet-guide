@@ -88,11 +88,21 @@ if f"Sitemap: {BASE}/sitemap.xml" not in robots:
 if "Disallow: /admin.html" in robots:
     fail("robots.txt blocks the admin noindex directive from crawlers")
 admin_html = (PUBLIC / "admin.html").read_text(encoding="utf-8")
+if 'id="new"' in admin_html or 'id="remove"' in admin_html:
+    fail("Admin editor must not offer unsupported add/delete actions")
+for fixed_field in ["id", "name", "symbol", "slug"]:
+    if f'id="{fixed_field}" readonly' not in admin_html:
+        fail(f"Admin editor must keep {fixed_field} fixed to preserve SEO URLs")
 if '<meta name="robots" content="noindex,nofollow">' not in admin_html:
     fail("Admin page must remain noindex,nofollow")
 
 worker = (ROOT / "src" / "index.js").read_text(encoding="utf-8")
 guide = (PUBLIC / "faucet-guide.html").read_text(encoding="utf-8")
+free_page = (PUBLIC / "free-crypto.html").read_text(encoding="utf-8")
+if "<table>" not in free_page:
+    fail("Free crypto methods comparison table is missing")
+if "شناسه تراکنش" not in guide:
+    fail("Persian guide must explain how to verify on-chain payouts")
 if 'id="calc-run"' not in guide or 'id="calc-output"' not in guide:
     fail("Persian faucet value calculator is missing")
 for required in ['"/methodology.html"', '"/en/methodology.html"', 'hreflang="fa"', 'hreflang="en"']:
@@ -111,4 +121,8 @@ if '"en/methodology.html"' not in admin_js or '"/en/sites/"' not in admin_js:
 
 if 'id="calc-run"' not in worker or 'id="calc-output"' not in worker:
     fail("English faucet value calculator is missing")
+if "How to verify an actual payout" not in worker:
+    fail("English guide must explain on-chain payout verification")
+if "<table>" not in worker:
+    fail("English free crypto comparison table is missing")
 print(f"PASS: {len(sites)} service listings, {len(urls)} unique sitemap URLs, referral links, internal links, metadata, robots, and hreflang checks.")
