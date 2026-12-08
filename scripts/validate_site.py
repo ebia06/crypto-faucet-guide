@@ -169,7 +169,7 @@ if "شناسه تراکنش" not in guide:
     fail("Persian guide must explain how to verify on-chain payouts")
 if 'id="calc-run"' not in guide or 'id="calc-output"' not in guide:
     fail("Persian faucet value calculator is missing")
-for required in ['"/methodology.html"', '"/en/methodology.html"', 'hreflang="fa"', 'hreflang="en"']:
+for required in ['"/methodology.html"', '"/en/methodology.html"', 'hreflang="fa"', 'hreflang="en"', 'hreflang="x-default"']:
     if required not in worker:
         fail(f"Worker is missing required SEO route/alternate: {required}")
 
