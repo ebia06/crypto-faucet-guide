@@ -80,10 +80,19 @@ if f"Sitemap: {BASE}/sitemap.xml" not in robots:
     fail("robots.txt does not reference the sitemap")
 if "Disallow: /admin.html" in robots:
     fail("robots.txt blocks the admin noindex directive from crawlers")
+admin_html = (PUBLIC / "admin.html").read_text(encoding="utf-8")
+if '<meta name="robots" content="noindex,nofollow">' not in admin_html:
+    fail("Admin page must remain noindex,nofollow")
 
 worker = (ROOT / "src" / "index.js").read_text(encoding="utf-8")
 for required in ['"/methodology.html"', '"/en/methodology.html"', 'hreflang="fa"', 'hreflang="en"']:
     if required not in worker:
         fail(f"Worker is missing required SEO route/alternate: {required}")
+
+if '"Disallow: /admin.html"' in worker:
+    fail("Worker robots must not block crawlers from seeing the admin noindex directive")
+admin_js = (PUBLIC / "admin.js").read_text(encoding="utf-8")
+if '"en/methodology.html"' not in admin_js or '"/en/sites/"' not in admin_js:
+    fail("Admin sitemap generator must retain all English pages")
 
 print(f"PASS: {len(sites)} service listings, {len(urls)} unique sitemap URLs, referral links, internal links, metadata, robots, and hreflang checks.")
