@@ -10,7 +10,11 @@
     "withdrawal_experience_fa": "",
     "withdrawal_experience_en": "",
     "proof_image": "",
-    "slug": "litepick"
+    "slug": "litepick",
+    "official_note_fa": "صفحه رسمی LitePick فاست ساعتی LTC با حل کپچا را معرفی می‌کند و در کنار آن از نظرسنجی و بازی‌های اختیاری نام می‌برد. صفحه امنیت حساب، استفاده از رمز عبور یکتا و فعال‌کردن تأیید دومرحله‌ای را توصیه می‌کند و ایمیل‌های موقت را نمی‌پذیرد. شرایط جاری را پیش از ثبت‌نام دوباره بررسی کن.",
+    "official_note_en": "LitePick's official page describes hourly LTC faucet claims by captcha, alongside optional surveys and games. Its account-security guidance recommends a unique password and two-factor authentication, and it does not accept temporary email addresses. Recheck current terms before signing up.",
+    "official_source_url": "https://litepick.io/",
+    "official_checked_at": "2026-12-08"
   },
   {
     "id": 2,
@@ -49,7 +53,11 @@
     "withdrawal_experience_fa": "",
     "withdrawal_experience_en": "",
     "proof_image": "",
-    "slug": "solpick"
+    "slug": "solpick",
+    "official_note_fa": "صفحه رسمی SolPick فاست ساعتی SOL با حل کپچا را معرفی می‌کند و در کنار آن از بازی‌های اختیاری و نظرسنجی نام می‌برد. راهنمای امنیت حساب استفاده از رمز عبور یکتا و فعال‌کردن تأیید دومرحله‌ای را توصیه می‌کند. مقدار پاداش و شرایط برداشت را از صفحه جاری سرویس بررسی کن.",
+    "official_note_en": "SolPick's official page describes hourly SOL faucet claims by captcha, alongside optional games and surveys. Its account-security guidance recommends a unique password and two-factor authentication. Check the live service page for current reward amounts and withdrawal terms.",
+    "official_source_url": "https://solpick.io/faq.php",
+    "official_checked_at": "2026-12-08"
   },
   {
     "id": 5,
@@ -88,7 +96,11 @@
     "withdrawal_experience_fa": "",
     "withdrawal_experience_en": "",
     "proof_image": "",
-    "slug": "tronpick"
+    "slug": "tronpick",
+    "official_note_fa": "پرسش‌های متداول رسمی TronPick دریافت TRX از فاست ساعتی با حل کپچا را توضیح می‌دهد. مقدار پاداش به سطح حساب وابسته است و سطح‌های بالاتر با مجموع شرط‌بندی در بازی‌ها مرتبط‌اند؛ بنابراین بازی‌ها می‌توانند موجودی را کاهش دهند. همان صفحه ثبت‌نام رایگان، ممنوعیت حساب‌های چندگانه و ممنوعیت ربات را نیز ذکر می‌کند.",
+    "official_note_en": "TronPick's official FAQ describes hourly TRX faucet claims using a captcha. The reward depends on account level, and higher levels are tied to total wagering in games; games can therefore reduce a balance. The FAQ also states that registration is free, multiple accounts are prohibited, and bots are not allowed.",
+    "official_source_url": "https://tronpick.io/frontend/faq/about/assets",
+    "official_checked_at": "2026-12-08"
   },
   {
     "id": 8,
@@ -101,7 +113,11 @@
     "withdrawal_experience_fa": "",
     "withdrawal_experience_en": "",
     "proof_image": "",
-    "slug": "freearb"
+    "slug": "freearb",
+    "official_note_fa": "صفحه رسمی FreeARB در زمان بررسی حداقل برداشت ۲ ARB، شبکه Arbitrum One و کارمزد برداشت ۰٫۰۰۲ ARB را اعلام می‌کند. همان صفحه بازی‌های دارای شرط‌بندی و محدودیت استفاده از VPN یا پراکسی را نیز توضیح می‌دهد؛ بازی می‌تواند باعث از دست‌رفتن موجودی شود. این موارد ادعای خود سرویس‌اند و پرداخت مستقل را ثابت نمی‌کنند.",
+    "official_note_en": "At review time, FreeARB's official page listed a 2 ARB minimum withdrawal, Arbitrum One network, and a 0.002 ARB withdrawal fee. It also describes wagering games and restrictions on VPN or proxy use; games can reduce a balance. These are service-published terms, not independent proof of payment.",
+    "official_source_url": "https://freearb.in/",
+    "official_checked_at": "2026-12-08"
   },
   {
     "id": 9,
@@ -153,7 +169,11 @@
     "withdrawal_experience_fa": "",
     "withdrawal_experience_en": "",
     "proof_image": "",
-    "slug": "freetrump"
+    "slug": "freetrump",
+    "official_note_fa": "صفحه رسمی FreeTrump فاست ساعتی، نظرسنجی و بازی‌هایی با امکان چندبرابرکردن موجودی را معرفی می‌کند و سطح حساب را بر اساس مجموع شرط‌بندی توضیح می‌دهد. بازی‌ها ریسک از دست‌دادن موجودی دارند و نباید با دریافت رایگان رمزارز یکی گرفته شوند. محدودیت VPN و پراکسی نیز در قوانین سرویس آمده است.",
+    "official_note_en": "FreeTrump's official page describes an hourly faucet, surveys, and games that can multiply a balance; account levels are based on total wagering. Games carry a risk of losing funds and should not be confused with receiving free cryptocurrency. The service also states VPN and proxy restrictions.",
+    "official_source_url": "https://freetrump.in/",
+    "official_checked_at": "2026-12-08"
   },
   {
     "id": 13,
@@ -166,7 +186,11 @@
     "withdrawal_experience_fa": "",
     "withdrawal_experience_en": "",
     "proof_image": "",
-    "slug": "freeshib"
+    "slug": "freeshib",
+    "official_note_fa": "صفحه رسمی FreeShib در زمان بررسی حداقل برداشت ۱۰۰٬۰۰۰ SHIB، شبکه Binance Smart Chain (BEP-20) و کارمزد ۵۰ SHIB را نمایش می‌دهد. بازی‌های سایت بر پایه شرط‌بندی هستند و صفحه رسمی از بازگشت بخشی از زیان خالص بازی نیز نام می‌برد؛ این بخش را درآمد رایگان یا بدون ریسک در نظر نگیر. محدودیت VPN و پراکسی هم اعلام شده است.",
+    "official_note_en": "At review time, FreeShib's official page listed a 100,000 SHIB minimum withdrawal, Binance Smart Chain (BEP-20), and a 50 SHIB fee. Its games involve wagering and the official page mentions cashback on net game losses; do not treat this as free or risk-free income. VPN and proxy restrictions are also stated.",
+    "official_source_url": "https://freeshib.in/",
+    "official_checked_at": "2026-12-08"
   },
   {
     "id": 14,
@@ -192,7 +216,11 @@
     "withdrawal_experience_fa": "",
     "withdrawal_experience_en": "",
     "proof_image": "",
-    "slug": "freetoncoin"
+    "slug": "freetoncoin",
+    "official_note_fa": "راهنمای رسمی FreeToncoin از GRAM نام می‌برد و نمونه‌ای از پاداش فاست سطح Stone را ۰٫۰۰۰۲ GRAM نشان می‌دهد؛ این عدد نمونه صفحه راهنماست، نه نرخ ثابت یا تضمین‌شده. همان راهنما افزایش پاداش از طریق تکمیل نظرسنجی و قابلیت‌های بازی با امتیاز را شرح می‌دهد. نماد GRAM را با TON یا توکن دیگری اشتباه نگیر و شبکه و دارایی دقیق را پیش از برداشت کنترل کن.",
+    "official_note_en": "FreeToncoin's official guide identifies the reward asset as GRAM and shows 0.0002 GRAM as an example Stone-level faucet claim. This is an example in its guide, not a fixed or guaranteed rate. The guide also describes survey-based reward boosts and game features using points. Do not assume GRAM is TON; verify the exact asset and network before withdrawing.",
+    "official_source_url": "https://freetoncoin.in/faq",
+    "official_checked_at": "2026-12-08"
   },
   {
     "id": 16,
@@ -205,7 +233,11 @@
     "withdrawal_experience_fa": "",
     "withdrawal_experience_en": "",
     "proof_image": "",
-    "slug": "freetron"
+    "slug": "freetron",
+    "official_note_fa": "صفحه رسمی FreeTron در زمان بررسی حداقل برداشت ۵ TRX، شبکه Tron و کارمزد ۰٫۱ TRX را اعلام می‌کند. سرویس علاوه بر فاست ساعتی، نظرسنجی و بازی‌های دارای شرط‌بندی دارد؛ سطح فاست نیز به میزان شرط‌بندی وابسته است. قوانین VPN و پراکسی را پیش از ثبت‌نام بخوان.",
+    "official_note_en": "At review time, FreeTron's official page listed a 5 TRX minimum withdrawal, the Tron network, and a 0.1 TRX fee. Alongside its hourly faucet, it offers surveys and wagering games; faucet levels are tied to wagering activity. Read its VPN and proxy rules before signing up.",
+    "official_source_url": "https://freetron.in/",
+    "official_checked_at": "2026-12-08"
   },
   {
     "id": 17,
@@ -218,7 +250,11 @@
     "withdrawal_experience_fa": "",
     "withdrawal_experience_en": "",
     "proof_image": "",
-    "slug": "usdpick"
+    "slug": "usdpick",
+    "official_note_fa": "پرسش‌های متداول رسمی UsdPick توضیح می‌دهد که سطح فاست به مجموع مبلغ شرط‌بندی‌شده در بازی‌ها وابسته است و برخی قابلیت‌های پاداش با بازی و نظرسنجی پیوند دارند. بازی‌کردن می‌تواند موجودی را کاهش دهد؛ آن را با پاداش بدون ریسک اشتباه نگیر. حداقل برداشت و کارمزد را در صفحه برداشت بررسی کن.",
+    "official_note_en": "UsdPick's official FAQ explains that faucet levels depend on total amounts wagered in games and that some reward features are linked to games and surveys. Playing can reduce a balance; do not treat it as risk-free faucet income. Check the live withdrawal page for the current minimum and fee.",
+    "official_source_url": "https://usdpick.io/faq",
+    "official_checked_at": "2026-12-08"
   },
   {
     "id": 18,
