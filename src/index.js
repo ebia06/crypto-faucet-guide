@@ -13,7 +13,7 @@ export default {
 <link rel="canonical" href="${esc(canonical)}"><link rel="alternate" hreflang="en" href="${esc(canonical)}">${alternate}<link rel="alternate" hreflang="fa" href="${esc(base + (canonical.slice((base + "/en").length) || "/"))}">
 <meta property="og:type" content="website"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${esc(canonical)}">
 <link rel="stylesheet" href="${canonical.includes("/en/sites/") ? "../../../styles.css" : canonical.endsWith("/en/") ? "../styles.css" : "../styles.css"}">
-</head><body><header class="top"><div class="wrap nav"><a class="brand" href="/en/"><span class="brand-mark">₿</span><span><b>Crypto Faucet Guide</b><small>Independent crypto faucet directory</small></span></a><a class="btn btn-outline" href="/">فارسی</a></div></header>${body}<footer><div class="wrap foot"><span>© Crypto Faucet Guide</span><a href="/en/about.html">About</a> · <a href="/en/disclosure.html">Referral disclosure</a> · <a href="/en/privacy.html">Privacy</a> · <a href="/en/contact.html">Contact</a> · <a href="/en/faucet-guide.html">Faucet guide</a></div></footer></body></html>`;
+</head><body><header class="top"><div class="wrap nav"><a class="brand" href="/en/"><span class="brand-mark">₿</span><span><b>Crypto Faucet Guide</b><small>Independent crypto faucet directory</small></span></a><a class="btn btn-outline" href="/">فارسی</a></div></header>${body}<footer><div class="wrap foot"><span>© Crypto Faucet Guide</span><a href="/en/about.html">About</a> · <a href="/en/disclosure.html">Referral disclosure</a> · <a href="/en/privacy.html">Privacy</a> · <a href="/en/contact.html">Contact</a> · <a href="/en/faucet-guide.html">Faucet guide</a> · <a href="/en/methodology.html">Methodology</a></div></footer></body></html>`;
     if (url.pathname === "/site.html" && url.searchParams.has("id")) {
       const sites = await loadSites();
       const site = sites.find(item => String(item.id) === url.searchParams.get("id"));
@@ -63,6 +63,12 @@ export default {
         heading: "Privacy notice",
         content: "<p>The current directory does not require visitors to create an account or pay a fee to browse listings and follow external links. The hosting platform and browser may process technical information needed to deliver and secure the website.</p><h2>External links</h2><p>When you visit a listed third-party website, that website's own privacy policy and terms apply. Review them before submitting personal information.</p><h2>Contact</h2><p>For privacy or correction requests, contact the site operator at <a href=\"mailto:Haddad0680@gmail.com\">Haddad0680@gmail.com</a>.</p>"
       },
+      "/en/methodology.html": {
+        title: "Editorial Methodology | Crypto Faucet Guide",
+        description: "How Crypto Faucet Guide collects faucet listings, referral links, and explains verification limits.",
+        heading: "How this directory collects and reviews information",
+        content: "<p>This directory brings together basic information and listed referral links for cryptocurrency faucet services. A listing is not an endorsement, security audit, or confirmation that a service pays.</p><h2>Information shown</h2><p>Each listing records the service name, asset ticker, short description, and referral URL/code supplied for the directory. Reward amounts, minimum withdrawals, fees, network support, and regional eligibility can change and should be checked on the destination service's official website.</p><h2>What is not independently verified</h2><p>No independently verified withdrawal report or payment proof is currently published for the listed services. We do not assign payout ratings or promise income, profit, account access, or successful withdrawals.</p><h2>Referral links</h2><p>Some links may provide a referral benefit to the site operator. See the referral disclosure for details.</p><h2>Corrections</h2><p>To report outdated or incorrect information, contact the site operator and include the service name and page URL. Never send passwords, private keys, or wallet recovery phrases.</p>"
+      },
       "/en/contact.html": {
         title: "Contact | Crypto Faucet Guide",
         description: "Contact the Crypto Faucet Guide operator to report errors or request listing corrections.",
@@ -77,8 +83,8 @@ export default {
     }
     if (url.pathname === "/sitemap.xml") {
       const sites = await loadSites();
-      const fixed = ["/","/faucet-guide.html","/free-crypto.html","/about.html","/disclosure.html","/privacy.html","/contact.html"];
-      const english = ["/en/","/en/faucet-guide.html","/en/free-crypto.html","/en/about.html","/en/disclosure.html","/en/privacy.html","/en/contact.html",...sites.map(site=>"/en/sites/"+site.slug+"/")];
+      const fixed = ["/","/faucet-guide.html","/free-crypto.html","/about.html","/disclosure.html","/privacy.html","/contact.html","/methodology.html"];
+      const english = ["/en/","/en/faucet-guide.html","/en/free-crypto.html","/en/about.html","/en/disclosure.html","/en/privacy.html","/en/contact.html","/en/methodology.html",...sites.map(site=>"/en/sites/"+site.slug+"/")];
       const persian = sites.map(site=>"/sites/"+site.slug+"/");
       const urls = [...fixed,...persian,...english].map(path=>`  <url><loc>${base}${path}</loc></url>`).join("\n");
       return new Response(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,{headers:{"Content-Type":"application/xml; charset=utf-8","Cache-Control":"public, max-age=300"}});
@@ -88,15 +94,15 @@ export default {
         headers: {"Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=300"}
       });
     }
-    if (url.pathname === "/" || url.pathname === "/faucet-guide.html" || url.pathname === "/free-crypto.html" || /^\/sites\/[a-z0-9-]+\/?$/i.test(url.pathname)) {
+    if (["/","/faucet-guide.html","/free-crypto.html","/about.html","/disclosure.html","/privacy.html","/contact.html","/methodology.html"].includes(url.pathname) || /^\/sites\/[a-z0-9-]+\/?$/i.test(url.pathname)) {
       const response = await env.ASSETS.fetch(request);
       const contentType = response.headers.get("content-type") || "";
       if (response.ok && contentType.includes("text/html")) {
         const html = await response.text();
-        const enPath = url.pathname === "/" ? "/en/" : url.pathname === "/faucet-guide.html" ? "/en/faucet-guide.html" : url.pathname === "/free-crypto.html" ? "/en/free-crypto.html" : url.pathname.replace(/^\/sites\//, "/en/sites/");
+        const enPath = url.pathname === "/" ? "/en/" : url.pathname === "/faucet-guide.html" ? "/en/faucet-guide.html" : url.pathname === "/free-crypto.html" ? "/en/free-crypto.html" : url.pathname === "/about.html" ? "/en/about.html" : url.pathname === "/disclosure.html" ? "/en/disclosure.html" : url.pathname === "/privacy.html" ? "/en/privacy.html" : url.pathname === "/contact.html" ? "/en/contact.html" : url.pathname === "/methodology.html" ? "/en/methodology.html" : url.pathname.replace(/^\/sites\//, "/en/sites/");
         const headers = new Headers(response.headers);
         headers.delete("content-length");
-        return new Response(html.replace("</head>", '<link rel="alternate" hreflang="en" href="' + base + enPath + '"><link rel="alternate" hreflang="x-default" href="' + base + enPath + '"></head>'), {status: response.status, headers});
+        const pageHtml = url.pathname.startsWith("/sites/") ? html.replace("</main>", '<p><a href="/methodology.html">روش گردآوری و بررسی اطلاعات این فهرست</a></p></main>') : html;\n        return new Response(pageHtml.replace("</head>", '<link rel="alternate" hreflang="fa" href="' + base + url.pathname + '"><link rel="alternate" hreflang="en" href="' + base + enPath + '"><link rel="alternate" hreflang="x-default" href="' + base + enPath + '"></head>'), {status: response.status, headers});
       }
       return response;
     }
