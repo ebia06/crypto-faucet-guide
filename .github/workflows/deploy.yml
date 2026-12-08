@@ -24,6 +24,7 @@ jobs:
           node --check public/app.js
           node --check public/site.js
           node --check public/admin.js
+          node --check public/calculator.js
       - name: Deploy static assets to Cloudflare Workers
         uses: cloudflare/wrangler-action@v3
         with:
