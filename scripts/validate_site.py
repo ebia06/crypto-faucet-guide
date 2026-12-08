@@ -59,7 +59,7 @@ for site in sites:
     h1 = re.sub(r"<[^>]+>", "", h1_match.group(1)).strip() if h1_match else ""
     if not title or not description or not h1:
         fail(f"Missing title, description, or H1 text on {slug}")
-    for jsonld in re.findall(r'<script type="application/ld\\+json">(.*?)</script>', html, re.S):
+    for jsonld in re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S):
         try:
             json.loads(jsonld)
         except json.JSONDecodeError as exc:
