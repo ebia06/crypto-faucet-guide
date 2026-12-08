@@ -18,6 +18,12 @@ jobs:
         uses: actions/checkout@v4
       - name: Validate SEO and directory integrity
         run: python3 scripts/validate_site.py
+      - name: Validate JavaScript syntax
+        run: |
+          node --check src/index.js
+          node --check public/app.js
+          node --check public/site.js
+          node --check public/admin.js
       - name: Deploy static assets to Cloudflare Workers
         uses: cloudflare/wrangler-action@v3
         with:
