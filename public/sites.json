@@ -95,7 +95,11 @@
     "withdrawal_experience_fa": "",
     "withdrawal_experience_en": "",
     "proof_image": "",
-    "slug": "tonpick"
+    "slug": "tonpick",
+    "official_note_fa": "TonPick نماد GRAM را برای فاست خود نمایش می‌دهد؛ این نماد را بدون بررسی با TON یا دارایی دیگری یکسان فرض نکن. صفحه پرداخت رسمی وجود دارد، اما درج سابقه پرداخت در سایت مقصد به‌تنهایی تأیید مستقل نیست. پیش از ثبت‌نام، نام دقیق دارایی، شبکه، حداقل برداشت و کارمزد را در صفحه برداشت بررسی کن و هر شناسه تراکنش را در اکسپلورر همان شبکه بسنج.",
+    "official_note_en": "TonPick identifies its faucet asset as GRAM; do not assume this is interchangeable with TON or another asset. The service publishes a payout-history page, but a history displayed by the destination website is not independent verification. Before signup, check the exact asset, network, minimum withdrawal, and fee, and verify any transaction ID on the matching network explorer.",
+    "official_source_url": "https://tonpick.game/payouts.php",
+    "official_checked_at": "2026-12-08"
   },
   {
     "id": 7,
@@ -142,7 +146,11 @@
     "withdrawal_experience_fa": "",
     "withdrawal_experience_en": "",
     "proof_image": "",
-    "slug": "dogepick"
+    "slug": "dogepick",
+    "official_note_fa": "صفحه رسمی DogePick فاست ساعتی DOGE با حل کپچا را معرفی می‌کند و در کنار آن بازی‌های اختیاری و نظرسنجی دارد. راهنمای امنیت حساب فعال‌کردن تأیید دومرحله‌ای را توصیه می‌کند و ایمیل موقت را نمی‌پذیرد. بخش بازی‌ها می‌تواند با شرط‌بندی همراه باشد؛ پاداش فاست را با سود بازی یکی نگیر و شرایط برداشت را جداگانه بررسی کن.",
+    "official_note_en": "DogePick's official page describes hourly DOGE faucet claims by captcha alongside optional games and surveys. Its account-security guidance recommends two-factor authentication and says temporary email addresses are not accepted. The games may involve wagering; do not confuse faucet rewards with game winnings, and check withdrawal terms separately.",
+    "official_source_url": "https://dogepick.io/",
+    "official_checked_at": "2026-12-08"
   },
   {
     "id": 10,
@@ -155,7 +163,11 @@
     "withdrawal_experience_fa": "",
     "withdrawal_experience_en": "",
     "proof_image": "",
-    "slug": "bitpick"
+    "slug": "bitpick",
+    "official_note_fa": "صفحه رسمی BitPick فاست ساعتی BTC، بازی‌ها و نظرسنجی‌ها را معرفی می‌کند؛ اما شرایط استفاده رسمی صراحتاً از شرط‌بندی برای سرگرمی نام می‌برد و حداقل سن ۲۱ سال یا سن قانونی محل اقامت را مقرر می‌کند. این سرویس را صرفاً یک فاست بی‌ریسک تلقی نکن. پیش از هرگونه استفاده، شرایط سنی، قوانین محل اقامت و ریسک از دست‌دادن پول در بازی‌ها را بررسی کن.",
+    "official_note_en": "BitPick's official page describes an hourly BTC faucet, games, and surveys. However, its terms explicitly refer to wagering for personal entertainment and require users to be at least 21 or the legal age in their jurisdiction. Do not treat this as a risk-free faucet. Check age eligibility, local laws, and the risk of losing funds in games before using the service.",
+    "official_source_url": "https://bitpick.io/terms.php",
+    "official_checked_at": "2026-12-08"
   },
   {
     "id": 11,
@@ -283,7 +295,11 @@
     "withdrawal_experience_fa": "",
     "withdrawal_experience_en": "",
     "proof_image": "",
-    "slug": "freebtcco"
+    "slug": "freebtcco",
+    "official_note_fa": "صفحه رسمی FreeBtcco در زمان بررسی حداقل برداشت ۰٫۰۰۰۰۵ BTC و دو شبکه Bitcoin و Binance Smart Chain (BEP-20) را نمایش می‌دهد. همان صفحه فاست ساعتی و بازی‌هایی با شرط‌بندی و بازگشت بخشی از زیان خالص را معرفی می‌کند؛ بازی می‌تواند باعث از دست‌رفتن موجودی شود. مقدار پاداش اعلامی سرویس تضمین‌شده نیست و شبکه انتخابی باید با کیف پول یکسان باشد.",
+    "official_note_en": "At review time, FreeBtcco's official page listed a 0.00005 BTC minimum withdrawal and two networks: Bitcoin and Binance Smart Chain (BEP-20). It also describes an hourly faucet and wagering games with cashback on net losses; games can reduce a balance. Advertised reward amounts are not guaranteed, and the selected network must match the receiving wallet.",
+    "official_source_url": "https://freebtcco.in/",
+    "official_checked_at": "2026-12-08"
   },
   {
     "id": 19,
