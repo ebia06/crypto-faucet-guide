@@ -62,7 +62,7 @@ export default {
       const contentType = response.headers.get("content-type") || "";
       if (response.ok && contentType.includes("text/html")) {
         const html = await response.text();
-        const enPath = url.pathname === "/" ? "/en/" : url.pathname.replace(/^\/sites\//, "/en/sites/");
+        const enPath = url.pathname === "/" ? "/en/" : url.pathname === "/faucet-guide.html" ? "/en/faucet-guide.html" : url.pathname === "/free-crypto.html" ? "/en/free-crypto.html" : url.pathname.replace(/^\/sites\//, "/en/sites/");
         const headers = new Headers(response.headers);
         headers.delete("content-length");
         return new Response(html.replace("</head>", '<link rel="alternate" hreflang="en" href="' + base + enPath + '"><link rel="alternate" hreflang="x-default" href="' + base + enPath + '"></head>'), {status: response.status, headers});
