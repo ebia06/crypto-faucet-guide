@@ -39,6 +39,22 @@
 <li>برای آزادسازی برداشت به آدرس ناشناس پول واریز نکنید.</li>
 <li>اگر سرویس اتصال کیف پول می‌خواهد، مجوزهای درخواستی را بخوانید و از اتصال کیف پول اصلی خودداری کنید.</li>
 </ul>
+<section class="notice" id="faucet-value-calculator">
+<h2>محاسبه‌گر ارزش تقریبی پاداش فاست</h2>
+<p>اعداد واقعی را از صفحه رسمی سرویس وارد کن. این ابزار فقط ارزش تقریبی زمان و کارمزد را محاسبه می‌کند و قیمت یا پرداخت را پیش‌بینی نمی‌کند.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:16px 0">
+<label>ارزش دلاری هر پاداش<input id="calc-reward" type="number" min="0" step="any" inputmode="decimal" placeholder="مثلاً 0.002" style="display:block;width:100%;margin-top:6px;padding:10px;border:1px solid #304762;border-radius:9px;background:#091525;color:white"></label>
+<label>تعداد دریافت در ساعت<input id="calc-claims" type="number" min="0" step="any" inputmode="decimal" placeholder="تعداد واقعی" style="display:block;width:100%;margin-top:6px;padding:10px;border:1px solid #304762;border-radius:9px;background:#091525;color:white"></label>
+<label>ساعت فعالیت در هفته<input id="calc-hours" type="number" min="0" step="any" inputmode="decimal" placeholder="مثلاً 3" style="display:block;width:100%;margin-top:6px;padding:10px;border:1px solid #304762;border-radius:9px;background:#091525;color:white"></label>
+<label>حداقل برداشت به دلار<input id="calc-minimum" type="number" min="0" step="any" inputmode="decimal" placeholder="طبق قوانین سرویس" style="display:block;width:100%;margin-top:6px;padding:10px;border:1px solid #304762;border-radius:9px;background:#091525;color:white"></label>
+<label>کارمزد برداشت به دلار<input id="calc-fee" type="number" min="0" step="any" inputmode="decimal" placeholder="طبق صفحه برداشت" style="display:block;width:100%;margin-top:6px;padding:10px;border:1px solid #304762;border-radius:9px;background:#091525;color:white"></label>
+</div>
+<button class="visit" id="calc-run" type="button">محاسبه</button>
+<p id="calc-output" role="status" aria-live="polite">پس از واردکردن مقادیر، دکمه محاسبه را بزن.</p>
+</section>
+<script>
+(()=>{const ids=["calc-reward","calc-claims","calc-hours","calc-minimum","calc-fee"];const fields=ids.map(id=>document.getElementById(id));const out=document.getElementById("calc-output");const button=document.getElementById("calc-run");if(!button||fields.some(x=>!x))return;const fmt=n=>new Intl.NumberFormat("fa-IR",{style:"currency",currency:"USD",maximumFractionDigits:4}).format(n);button.addEventListener("click",()=>{if(fields.some(x=>x.value.trim()==="")){out.textContent="همه مقادیر را وارد کن؛ اگر کارمزدی وجود ندارد، صفر بنویس.";return;}const v=fields.map(x=>Number(x.value));if(v.some(x=>!Number.isFinite(x)||x<0)){out.textContent="فقط عدد صفر یا بزرگ‌تر وارد کن.";return;}const [reward,claims,hours,minimum,fee]=v;const gross=reward*claims*hours;const net=gross-fee;const threshold=gross>=minimum;out.textContent="پاداش ناخالص هفتگی: "+fmt(gross)+"؛ پس از کسر یک‌بار کارمزد برداشت: "+fmt(net)+". "+(threshold?"مجموع تخمینی به حداقل برداشت واردشده می‌رسد.":"مجموع تخمینی هنوز به حداقل برداشت واردشده نمی‌رسد.")+" این برآورد فرض می‌کند همه دریافت‌ها انجام شوند و نرخ پاداش و کارمزد تغییر نکنند.";});})();
+</script>
 <h2>آیا فاست راه درآمد ثابت است؟</h2>
 <p>خیر. پاداش‌ها معمولاً خرد و متغیرند و ممکن است ارزش آن‌ها از زمان، اینترنت یا کارمزد پرداختی کمتر باشد. بعضی پیشنهادهای جانبی مانند بازی، نظرسنجی یا پیشنهادهای شخص ثالث نیز ممکن است اطلاعات بیشتری بخواهند یا ریسک جداگانه داشته باشند. هیچ مبلغ یا پرداختی را قطعی فرض نکنید.</p>
 <h2>پرسش‌های متداول</h2>
