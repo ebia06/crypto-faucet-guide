@@ -155,6 +155,8 @@ if "How to verify an actual payout" not in worker:
     fail("English guide must explain on-chain payout verification")
 if "site.risk_note_en" not in worker or "site.risk_source_url" not in worker:
     fail("English service pages must support third-party risk warnings")
+if 'const description = site.description_en + " Review the referral link, withdrawal terms, and risks before signup."' not in worker:
+    fail("English service metadata must use service-specific descriptions")
 if "<table>" not in worker:
     fail("English free crypto comparison table is missing")
 print(f"PASS: {len(sites)} service listings, {len(urls)} unique sitemap URLs, referral links, internal links, metadata, robots, and hreflang checks.")
