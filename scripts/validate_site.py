@@ -91,7 +91,7 @@ admin_html = (PUBLIC / "admin.html").read_text(encoding="utf-8")
 if 'id="new"' in admin_html or 'id="remove"' in admin_html:
     fail("Admin editor must not offer unsupported add/delete actions")
 for fixed_field in ["id", "name", "symbol", "slug"]:
-    if f'id="{fixed_field}" readonly' not in admin_html:
+    if not re.search(rf'id="{fixed_field}"[^>]*readonly', admin_html):
         fail(f"Admin editor must keep {fixed_field} fixed to preserve SEO URLs")
 if '<meta name="robots" content="noindex,nofollow">' not in admin_html:
     fail("Admin page must remain noindex,nofollow")
