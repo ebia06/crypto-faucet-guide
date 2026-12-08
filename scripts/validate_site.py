@@ -225,4 +225,13 @@ for html_file in PUBLIC.rglob("*.html"):
             fail(f"Broken internal link in {html_file.relative_to(PUBLIC)}: {href}")
 if "<table>" not in worker:
     fail("English free crypto comparison table is missing")
+for html_file in PUBLIC.rglob("*.html"):
+    if html_file.name in {"admin.html", "site.html", "404.html"}:
+        continue
+    page = html_file.read_text(encoding="utf-8")
+    if not re.search(r'<link rel="alternate" hreflang="en" href="https://cryptofaucet-guide\.hadadd0680\.workers\.dev/en/', page):
+        fail(f"Missing English hreflang alternate in {html_file.relative_to(PUBLIC)}")
+    if not re.search(r'<link rel="alternate" hreflang="x-default" href="https://cryptofaucet-guide\.hadadd0680\.workers\.dev/">', page):
+        fail(f"Missing x-default hreflang in {html_file.relative_to(PUBLIC)}")
+
 print(f"PASS: {len(sites)} service listings, {len(urls)} unique sitemap URLs, referral links, internal links, metadata, robots, and hreflang checks.")

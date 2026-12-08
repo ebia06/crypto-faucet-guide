@@ -10,7 +10,7 @@ export default {
     const shell = (title, description, canonical, body, lang = "en", dir = "ltr", alternate = "") => `<!doctype html>
 <html lang="${lang}" dir="${dir}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(description)}"><meta name="robots" content="index,follow,max-image-preview:large">
-<link rel="canonical" href="${esc(canonical)}"><link rel="alternate" hreflang="en" href="${esc(canonical)}">${alternate}<link rel="alternate" hreflang="fa" href="${esc(base + (canonical.slice((base + "/en").length) || "/"))}"><link rel="alternate" hreflang="x-default" href="${esc(canonical)}">
+<link rel="canonical" href="${esc(canonical)}"><link rel="alternate" hreflang="en" href="${esc(canonical)}">${alternate}<link rel="alternate" hreflang="fa" href="${esc(base + (canonical.slice((base + "/en").length) || "/"))}"><link rel="alternate" hreflang="x-default" href="${esc(base + "/")}">
 <script type="application/ld+json">${JSON.stringify({"@context":"https://schema.org","@type":"WebPage","name":title,"description":description,"url":canonical,"inLanguage":lang})}</script>
 ${canonical === base + "/en/" ? "" : `<script type="application/ld+json">${JSON.stringify({"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":base+"/en/"},{"@type":"ListItem","position":2,"name":title,"item":canonical}]})}</script>`}
 <meta property="og:type" content="website"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${esc(canonical)}">
