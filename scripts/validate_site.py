@@ -32,6 +32,8 @@ if not re.search(r"<h1[^>]*>.*?ارز دیجیتال رایگان", home, re.S):
     fail("Homepage H1 does not contain the primary search phrase")
 if 'name="robots" content="noindex' in home:
     fail("Homepage is unexpectedly marked noindex")
+service_titles = set()
+service_descriptions = set()
 for site in sites:
     slug = site["slug"]
     url = urlparse(site["url"])
@@ -47,6 +49,24 @@ for site in sites:
     canonical = f'{BASE}/sites/{slug}/'
     if canonical not in html or "<title>" not in html or "<h1" not in html:
         fail(f"Missing title, H1, or canonical on {slug} page")
+    title_match = re.search(r"<title>(.*?)</title>", html, re.S)
+    desc_match = re.search(r'<meta name="description" content="([^"]*)"', html)
+    h1_match = re.search(r"<h1[^>]*>(.*?)</h1>", html, re.S)
+    title = title_match.group(1).strip() if title_match else ""
+    description = desc_match.group(1).strip() if desc_match else ""
+    h1 = re.sub(r"<[^>]+>", "", h1_match.group(1)).strip() if h1_match else ""
+    if not title or not description or not h1:
+        fail(f"Missing title, description, or H1 text on {slug}")
+    if len(description) > 180:
+        fail(f"Meta description is too long on {slug}: {len(description)} characters")
+    if site["name"] not in title or site["symbol"] not in title:
+        fail(f"Title must identify the service and asset on {slug}")
+    if site["name"] not in description or site["symbol"] not in description:
+        fail(f"Description must identify the service and asset on {slug}")
+    if title in service_titles or description in service_descriptions:
+        fail(f"Duplicate service title or description on {slug}")
+    service_titles.add(title)
+    service_descriptions.add(description)
     if f'href="sites/{slug}/"' not in home:
         fail(f"Homepage is missing internal link to {slug}")
     if site.get("official_note_fa") or site.get("official_note_en"):
