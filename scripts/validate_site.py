@@ -119,7 +119,7 @@ for required in ['"/methodology.html"', '"/en/methodology.html"', 'hreflang="fa"
 
 if '"Disallow: /admin.html"' in worker:
     fail("Worker robots must not block crawlers from seeing the admin noindex directive")
-if "risk-tag" not in home or "site.risk_note_en?" not in worker:
+if "risk-tag" not in home or "site.risk_note_en ?" not in worker:
     fail("FreeBNB risk warning must be visible in both directory versions")
 admin_js = (PUBLIC / "admin.js").read_text(encoding="utf-8")
 admin_html = (PUBLIC / "admin.html").read_text(encoding="utf-8")
