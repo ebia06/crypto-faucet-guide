@@ -49,6 +49,13 @@ for site in sites:
         fail(f"Missing title, H1, or canonical on {slug} page")
     if f'href="sites/{slug}/"' not in home:
         fail(f"Homepage is missing internal link to {slug}")
+    if site.get("official_note_fa") or site.get("official_note_en"):
+        if not str(site.get("official_source_url", "")).startswith("https://"):
+            fail(f"Official note for {slug} is missing an HTTPS source URL")
+        if not re.fullmatch(r"20\d{2}-\d{2}-\d{2}", str(site.get("official_checked_at", ""))):
+            fail(f"Official note for {slug} is missing a review date")
+        if site.get("official_note_fa") and site["official_note_fa"] not in html:
+            fail(f"Official note for {slug} is missing from its Persian detail page")
 
 sitemap_path = PUBLIC / "sitemap.xml"
 try:
@@ -95,6 +102,10 @@ for required in ['"/methodology.html"', '"/en/methodology.html"', 'hreflang="fa"
 if '"Disallow: /admin.html"' in worker:
     fail("Worker robots must not block crawlers from seeing the admin noindex directive")
 admin_js = (PUBLIC / "admin.js").read_text(encoding="utf-8")
+admin_html = (PUBLIC / "admin.html").read_text(encoding="utf-8")
+for field in ["official_note_fa", "official_note_en", "official_source_url", "official_checked_at"]:
+    if f'id="{field}"' not in admin_html or f'"{field}"' not in admin_js:
+        fail(f"Admin editor is missing the {field} field")
 if '"en/methodology.html"' not in admin_js or '"/en/sites/"' not in admin_js:
     fail("Admin sitemap generator must retain all English pages")
 
