@@ -27,6 +27,7 @@ if len(set(slugs)) != len(slugs) or len(set(ids)) != len(ids):
     fail("Duplicate service slug or ID found")
 
 home = (PUBLIC / "index.html").read_text(encoding="utf-8")
+worker = (ROOT / "src" / "index.js").read_text(encoding="utf-8")
 if "<title>ارز دیجیتال رایگان" not in home:
     fail("Homepage title does not target the primary Persian search phrase")
 if not re.search(r"<h1[^>]*>.*?ارز دیجیتال رایگان", home, re.S):
@@ -134,7 +135,6 @@ for fixed_field in ["id", "name", "symbol", "slug"]:
 if '<meta name="robots" content="noindex,nofollow">' not in admin_html:
     fail("Admin page must remain noindex,nofollow")
 
-worker = (ROOT / "src" / "index.js").read_text(encoding="utf-8")
 guide = (PUBLIC / "faucet-guide.html").read_text(encoding="utf-8")
 calculator_js = (PUBLIC / "calculator.js").read_text(encoding="utf-8")
 if 'src="calculator.js"' not in guide or 'src="/calculator.js"' not in worker:
