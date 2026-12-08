@@ -1,0 +1,89 @@
+#!/usr/bin/env python3
+"""Fast pre-deploy integrity checks for Crypto Faucet Guide."""
+import json
+import re
+import sys
+import xml.etree.ElementTree as ET
+from pathlib import Path
+from urllib.parse import parse_qs, urlparse
+
+ROOT = Path(__file__).resolve().parents[1]
+PUBLIC = ROOT / "public"
+BASE = "https://cryptofaucet-guide.hadadd0680.workers.dev"
+
+def fail(message):
+    print(f"ERROR: {message}", file=sys.stderr)
+    raise SystemExit(1)
+
+sites_path = PUBLIC / "sites.json"
+sites = json.loads(sites_path.read_text(encoding="utf-8"))
+if len(sites) != 20:
+    fail(f"Expected 20 directory entries, found {len(sites)}")
+
+slugs = [s.get("slug", "") for s in sites]
+ids = [s.get("id") for s in sites]
+if len(set(slugs)) != len(slugs) or len(set(ids)) != len(ids):
+    fail("Duplicate service slug or ID found")
+
+home = (PUBLIC / "index.html").read_text(encoding="utf-8")
+if "<title>ارز دیجیتال رایگان" not in home:
+    fail("Homepage title does not target the primary Persian search phrase")
+if not re.search(r"<h1[^>]*>.*?ارز دیجیتال رایگان", home, re.S):
+    fail("Homepage H1 does not contain the primary search phrase")
+if 'name="robots" content="noindex' in home:
+    fail("Homepage is unexpectedly marked noindex")
+for site in sites:
+    slug = site["slug"]
+    url = urlparse(site["url"])
+    ref = parse_qs(url.query).get("ref", [""])[0]
+    if url.scheme != "https" or not url.netloc:
+        fail(f"Invalid official/referral URL for {slug}")
+    if ref != site["code"]:
+        fail(f"Referral code does not match URL parameter for {slug}")
+    page = PUBLIC / "sites" / slug / "index.html"
+    if not page.is_file():
+        fail(f"Missing Persian detail page for {slug}")
+    html = page.read_text(encoding="utf-8")
+    canonical = f'{BASE}/sites/{slug}/'
+    if canonical not in html or "<title>" not in html or "<h1" not in html:
+        fail(f"Missing title, H1, or canonical on {slug} page")
+    if f'href="sites/{slug}/"' not in home:
+        fail(f"Homepage is missing internal link to {slug}")
+
+sitemap_path = PUBLIC / "sitemap.xml"
+try:
+    root = ET.parse(sitemap_path).getroot()
+except ET.ParseError as exc:
+    fail(f"Invalid sitemap XML: {exc}")
+ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+urls = [node.text for node in root.findall("sm:url/sm:loc", ns)]
+expected = {
+    f"{BASE}{path}" for path in [
+        "/", "/faucet-guide.html", "/free-crypto.html", "/about.html",
+        "/disclosure.html", "/privacy.html", "/contact.html", "/methodology.html",
+        "/en/", "/en/faucet-guide.html", "/en/free-crypto.html", "/en/about.html",
+        "/en/disclosure.html", "/en/privacy.html", "/en/contact.html", "/en/methodology.html",
+    ]
+}
+for slug in slugs:
+    expected.add(f"{BASE}/sites/{slug}/")
+    expected.add(f"{BASE}/en/sites/{slug}/")
+if len(urls) != len(set(urls)):
+    fail("Sitemap contains duplicate URLs")
+if set(urls) != expected:
+    missing = sorted(expected - set(urls))
+    extra = sorted(set(urls) - expected)
+    fail(f"Sitemap mismatch; missing={missing}; extra={extra}")
+
+robots = (PUBLIC / "robots.txt").read_text(encoding="utf-8")
+if f"Sitemap: {BASE}/sitemap.xml" not in robots:
+    fail("robots.txt does not reference the sitemap")
+if "Disallow: /admin.html" in robots:
+    fail("robots.txt blocks the admin noindex directive from crawlers")
+
+worker = (ROOT / "src" / "index.js").read_text(encoding="utf-8")
+for required in ['"/methodology.html"', '"/en/methodology.html"', 'hreflang="fa"', 'hreflang="en"']:
+    if required not in worker:
+        fail(f"Worker is missing required SEO route/alternate: {required}")
+
+print(f"PASS: {len(sites)} service listings, {len(urls)} unique sitemap URLs, referral links, internal links, metadata, robots, and hreflang checks.")
