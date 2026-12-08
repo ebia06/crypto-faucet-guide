@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /admin.html
 Disallow: /admin.js
 Sitemap: https://cryptofaucet-guide.hadadd0680.workers.dev/sitemap.xml
