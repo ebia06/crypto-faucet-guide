@@ -87,8 +87,8 @@ ${canonical === base + "/en/" ? "" : `<script type="application/ld+json">${JSON.
     }
     if (url.pathname === "/sitemap.xml") {
       const sites = await loadSites();
-      const fixed = ["/","/faucet-guide.html","/free-crypto.html","/about.html","/disclosure.html","/privacy.html","/contact.html","/methodology.html"];
-      const english = ["/en/","/en/faucet-guide.html","/en/free-crypto.html","/en/about.html","/en/disclosure.html","/en/privacy.html","/en/contact.html","/en/methodology.html",...sites.map(site=>"/en/sites/"+site.slug+"/")];
+      const fixed = ["/","/faucet-guide.html","/free-crypto.html","/about.html","/disclosure.html","/privacy.html","/contact.html","/methodology.html","/bitcoin-faucet.html"];
+      const english = ["/en/","/en/faucet-guide.html","/en/free-crypto.html","/en/about.html","/en/disclosure.html","/en/privacy.html","/en/contact.html","/en/methodology.html","/en/bitcoin-faucet.html",...sites.map(site=>"/en/sites/"+site.slug+"/")];
       const persian = sites.map(site=>"/sites/"+site.slug+"/");
       const urls = [...fixed,...persian,...english].map(path=>`  <url><loc>${base}${path}</loc><lastmod>2026-12-08</lastmod></url>`).join("\n");
       return new Response(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,{headers:{"Content-Type":"application/xml; charset=utf-8","Cache-Control":"public, max-age=300"}});

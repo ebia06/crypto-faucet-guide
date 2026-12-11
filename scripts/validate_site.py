@@ -119,9 +119,9 @@ urls = [node.text for node in root.findall("sm:url/sm:loc", ns)]
 expected = {
     f"{BASE}{path}" for path in [
         "/", "/faucet-guide.html", "/free-crypto.html", "/about.html",
-        "/disclosure.html", "/privacy.html", "/contact.html", "/methodology.html",
+        "/disclosure.html", "/privacy.html", "/contact.html", "/methodology.html", "/bitcoin-faucet.html",
         "/en/", "/en/faucet-guide.html", "/en/free-crypto.html", "/en/about.html",
-        "/en/disclosure.html", "/en/privacy.html", "/en/contact.html", "/en/methodology.html",
+        "/en/disclosure.html", "/en/privacy.html", "/en/contact.html", "/en/methodology.html", "/en/bitcoin-faucet.html",
     ]
 }
 for slug in slugs:
